@@ -17,7 +17,8 @@ def leer_opcion():
             if opcion >= 1 and opcion <= 6:
                 return opcion
         print("Opción inválida, tiene que ser un número del 1 al 6.")
-      
+
+
 
 def validar_nombre(nombre):
     if nombre.strip() == "":
@@ -40,6 +41,7 @@ def validar_nota(nota):
         return True
     return False
 
+
 def agregar_estudiante(estudiantes):
     nombre = input("Nombre del estudiante: ")
     edad = input("Edad del estudiante: ")
@@ -54,7 +56,7 @@ def agregar_estudiante(estudiantes):
     if not validar_nota(nota):
         print("Error: la nota tiene que ser un número entre 1.0 y 7.0.")
         return
-      
+
     estudiante = {
         "nombre": nombre.strip(),
         "edad": int(edad),
@@ -64,7 +66,22 @@ def agregar_estudiante(estudiantes):
     estudiantes.append(estudiante)
     print("Estudiante agregado.")
 
+def buscar_estudiante(estudiantes, nombre_buscado):
+    for i in range(len(estudiantes)):
+        if estudiantes[i]["nombre"] == nombre_buscado:
+            return i
+    return -1
 
+
+def eliminar_estudiante(estudiantes):
+    nombre = input("Nombre del estudiante a eliminar: ").strip()
+    posicion = buscar_estudiante(estudiantes, nombre)
+
+    if posicion != -1:
+        estudiantes.pop(posicion)
+        print("Estudiante eliminado.")
+    else:
+        print("El estudiante '" + nombre + "' no se encuentra registrado.")
 
 def main():
     estudiantes = []
@@ -76,8 +93,22 @@ def main():
 
         if opcion == 1:
             agregar_estudiante(estudiantes)
+        elif opcion == 2:
+            nombre = input("Nombre del estudiante a buscar: ").strip()
+            posicion = buscar_estudiante(estudiantes, nombre)
+            if posicion != -1:
+                print("Estudiante encontrado en la posición", posicion)
+                print("Nombre:", estudiantes[posicion]["nombre"])
+                print("Edad:", estudiantes[posicion]["edad"])
+                print("Nota:", estudiantes[posicion]["nota"])
+                print("Aprobado:", estudiantes[posicion]["aprobado"])
+            else:
+                print("El estudiante '" + nombre + "' no se encuentra registrado.")
+        elif opcion == 3:
+            eliminar_estudiante(estudiantes)
         elif opcion == 6:
             print("Gracias por usar el sistema. Vuelva Pronto")
         else:
             print("Esa opción todavía no está lista.")
-main()
+main ()
+
